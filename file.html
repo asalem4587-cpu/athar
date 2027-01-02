@@ -19,15 +19,15 @@ canvas{display:block;width:100%;height:auto;margin:0 auto 14px;background:#fff;b
 <header><b id="t">ملف المبادرة</b><a id="dl" href="#" download>⬇ تحميل</a></header>
 <div id="msg">جارٍ فتح ملف المبادرة…</div>
 <div id="pages"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="pdfjs.min.js"></script>
 <script>
 var N={najran:'رحلة في ثقافة نجران',samar:'مكتبة اقرؤوا كتابي',hikaya:'حكايا الأجداد',rufaqa:'رفقاء الأمل',jisr:'جسر',nabd:'نبض',sukkari:'سكّر بأمان',rafiqi:'رفيقي',nile:'نجران بيتنا',detective:'مشكاة الأجيال',relife:'حياة متجددة',risha:'ريشة وعي',yad:'يدٌ تحفظ التراث',khaled:'معاً نبدع بلا حواجز',safir:'سفير الركض',rahaf:'استوديو رهف'};
 var k=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z]/g,'');
 var url='file_'+k+'.pdf',msg=document.getElementById('msg');
-if(!N[k]){msg.textContent='الملف غير موجود.'}else{
+if(typeof pdfjsLib=='undefined'&&N[k]){location.replace(url)}else if(!N[k]){msg.textContent='الملف غير موجود.'}else{
  document.getElementById('t').textContent='ملف مبادرة «'+N[k]+'»';document.title='ملف مبادرة '+N[k];
  var dl=document.getElementById('dl');dl.href=url;dl.setAttribute('download','ملف مبادرة '+N[k]+'.pdf');
- pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs.worker.min.js';
  pdfjsLib.getDocument(url).promise.then(function(pdf){
   msg.style.display='none';var box=document.getElementById('pages');
   var sc=Math.min(2,(window.devicePixelRatio||1)*1.4);
