@@ -11,7 +11,7 @@ header{position:sticky;top:0;z-index:5;background:#13294b;color:#fff;display:fle
 header b{flex:1;font-size:16px;line-height:1.4}
 header a{background:#c9a227;color:#13294b;text-decoration:none;font-weight:bold;font-size:14px;padding:8px 14px;border-radius:20px;white-space:nowrap}
 #pages{max-width:900px;margin:0 auto;padding:14px 10px 40px}
-canvas{display:block;width:100%;height:auto;margin:0 auto 14px;background:#fff;border-radius:6px;box-shadow:0 4px 18px #13294b22}
+#pages img{display:block;width:100%;height:auto;margin:0 auto 18px;background:#fff;border-radius:6px;box-shadow:0 4px 18px #13294b22}
 #msg{text-align:center;padding:60px 16px;font-size:16px}
 </style>
 </head>
@@ -19,21 +19,17 @@ canvas{display:block;width:100%;height:auto;margin:0 auto 14px;background:#fff;b
 <header><b id="t">ملف المبادرة</b><a id="dl" href="#" download>⬇ تحميل</a></header>
 <div id="msg">جارٍ فتح ملف المبادرة…</div>
 <div id="pages"></div>
-<script src="pdfjs.min.js"></script>
 <script>
 var N={najran:'رحلة في ثقافة نجران',samar:'مكتبة اقرؤوا كتابي',hikaya:'حكايا الأجداد',rufaqa:'رفقاء الأمل',jisr:'جسر',nabd:'نبض',sukkari:'سكّر بأمان',rafiqi:'رفيقي',nile:'نجران بيتنا',detective:'مشكاة الأجيال',relife:'حياة متجددة',risha:'ريشة وعي',yad:'يدٌ تحفظ التراث',khaled:'معاً نبدع بلا حواجز',safir:'سفير الركض',rahaf:'استوديو رهف'};
+var P={"najran": [["st_najran_1.webp", 7722], ["st_najran_2.webp", 7722], ["st_najran_3.webp", 6432]], "samar": [["st_samar_1.webp", 7722], ["st_samar_2.webp", 7722], ["st_samar_3.webp", 7722], ["st_samar_4.webp", 1272]], "hikaya": [["st_hikaya_1.webp", 7722], ["st_hikaya_2.webp", 7722], ["st_hikaya_3.webp", 6432]], "rufaqa": [["st_rufaqa_1.webp", 7722], ["st_rufaqa_2.webp", 7722], ["st_rufaqa_3.webp", 6432]], "jisr": [["st_jisr_1.webp", 7722], ["st_jisr_2.webp", 7722], ["st_jisr_3.webp", 6432]], "nabd": [["st_nabd_1.webp", 7722], ["st_nabd_2.webp", 7722], ["st_nabd_3.webp", 6432]], "sukkari": [["st_sukkari_1.webp", 7722], ["st_sukkari_2.webp", 7722], ["st_sukkari_3.webp", 6432]], "rafiqi": [["st_rafiqi_1.webp", 7722], ["st_rafiqi_2.webp", 7722], ["st_rafiqi_3.webp", 6432]], "nile": [["st_nile_1.webp", 7722], ["st_nile_2.webp", 7722], ["st_nile_3.webp", 7722], ["st_nile_4.webp", 1272]], "detective": [["st_detective_1.webp", 7722], ["st_detective_2.webp", 7722], ["st_detective_3.webp", 7722], ["st_detective_4.webp", 1272]], "relife": [["st_relife_1.webp", 7722], ["st_relife_2.webp", 7722], ["st_relife_3.webp", 6432]], "risha": [["st_risha_1.webp", 7722], ["st_risha_2.webp", 7722], ["st_risha_3.webp", 6432]], "yad": [["st_yad_1.webp", 7722], ["st_yad_2.webp", 7722], ["st_yad_3.webp", 2562]], "khaled": [["st_khaled_1.webp", 7722], ["st_khaled_2.webp", 7722], ["st_khaled_3.webp", 7722]], "safir": [["st_safir_1.webp", 7722], ["st_safir_2.webp", 7722], ["st_safir_3.webp", 7722], ["st_safir_4.webp", 1272]], "rahaf": [["st_rahaf_1.webp", 7722], ["st_rahaf_2.webp", 6432]]};
 var k=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-z]/g,'');
-var url='file_'+k+'.pdf',msg=document.getElementById('msg');
-if(typeof pdfjsLib=='undefined'&&N[k]){location.replace(url)}else if(!N[k]){msg.textContent='الملف غير موجود.'}else{
+var msg=document.getElementById('msg'),box=document.getElementById('pages');
+if(!N[k]){msg.textContent='الملف غير موجود.'}else{
  document.getElementById('t').textContent='ملف مبادرة «'+N[k]+'»';document.title='ملف مبادرة '+N[k];
- var dl=document.getElementById('dl');dl.href=url;dl.setAttribute('download','ملف مبادرة '+N[k]+'.pdf');
- pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs.worker.min.js';
- pdfjsLib.getDocument(url).promise.then(function(pdf){
-  msg.style.display='none';var box=document.getElementById('pages');
-  var sc=Math.min(2,(window.devicePixelRatio||1)*1.4);
-  function draw(i){if(i>pdf.numPages)return;pdf.getPage(i).then(function(p){var v=p.getViewport({scale:sc});var c=document.createElement('canvas');c.width=v.width;c.height=v.height;box.appendChild(c);p.render({canvasContext:c.getContext('2d'),viewport:v}).promise.then(function(){draw(i+1)})})}
-  draw(1);
- }).catch(function(){msg.innerHTML='تعذّر عرض الملف هنا. <a href="'+url+'">افتح الملف مباشرة</a>'});
+ var dl=document.getElementById('dl');dl.href='file_'+k+'.pdf';dl.setAttribute('download','ملف مبادرة '+N[k]+'.pdf');
+ msg.style.display='none';var h='';
+ P[k].forEach(function(x,i){h+='<img src="'+x[0]+'" alt="" '+(i>0?'loading="lazy" ':'')+'width="900" height="'+x[1]+'">'});
+ box.innerHTML=h;
 }
 </script>
 </body>
